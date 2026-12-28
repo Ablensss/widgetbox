@@ -1,5 +1,6 @@
 package app.widgetbox
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebResourceRequest
@@ -25,6 +26,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -87,9 +89,18 @@ class MainActivity : ComponentActivity() {
                                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     items(packages, key = { it.id }) { item ->
                                         Card(onClick = { selected = item }, modifier = Modifier.fillMaxWidth()) {
-                                            Column(Modifier.padding(16.dp)) {
-                                                Text(item.name, style = MaterialTheme.typography.titleMedium)
-                                                Text(item.id, style = MaterialTheme.typography.bodySmall)
+                                            Row(
+                                                Modifier.fillMaxWidth().padding(16.dp),
+                                                horizontalArrangement = Arrangement.SpaceBetween
+                                            ) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(item.name, style = MaterialTheme.typography.titleMedium)
+                                                    Text(item.id, style = MaterialTheme.typography.bodySmall)
+                                                }
+                                                TextButton(onClick = {
+                                                    startActivity(Intent(this@MainActivity, PackageEditorActivity::class.java)
+                                                        .putExtra(PackageEditorActivity.EXTRA_PACKAGE_ID, item.id))
+                                                }) { Text("Редактировать") }
                                             }
                                         }
                                     }
